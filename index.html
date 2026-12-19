@@ -908,14 +908,13 @@ class SoundEngine {
     if (this.unlocked) return;
     this.unlocked = true;
     this.ensureCtx();
-    if (this.bgmOn) this.startBgm();
   }
 
   setBgm(on) {
-    this.bgmOn = on;
-    if (on && this.unlocked) this.startBgm();
-    else this.stopBgm();
-  }
+  this.bgmOn = on;
+  if (on && this.unlocked && state.screen === "game") this.startBgm();
+  else this.stopBgm();
+}
 
   setSe(on) {
     this.seOn = on;
@@ -2497,6 +2496,12 @@ function switchScreen(name) {
     el.classList.toggle("hidden", !active);
     el.classList.toggle("flex", active);
   });
+    if (name === "game" && sound.bgmOn) {
+    sound.unlock();
+    sound.startBgm();
+  } else {
+    sound.stopBgm();
+  }
 }
 
 function openModal(id) {
